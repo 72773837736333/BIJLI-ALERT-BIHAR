@@ -34,9 +34,7 @@ class BbsmNotificationListenerService : NotificationListenerService() {
         val title = extras.getCharSequence(Notification.EXTRA_TITLE)?.toString().orEmpty()
         val text = extras.getCharSequence(Notification.EXTRA_TEXT)?.toString().orEmpty()
         val bigText = extras.getCharSequence(Notification.EXTRA_BIG_TEXT)?.toString().orEmpty()
-        val combined = "$title
-$text
-$bigText"
+        val combined = listOf(title, text, bigText).joinToString(" ")
         val lower = combined.lowercase()
 
         val isBbsmApp = pkg == BbsmAccessibilityService.BBSM_PACKAGE_NAME

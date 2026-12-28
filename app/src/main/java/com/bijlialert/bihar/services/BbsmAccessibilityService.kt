@@ -77,12 +77,10 @@ class BbsmAccessibilityService : AccessibilityService() {
     private fun collectText(node: AccessibilityNodeInfo?, sb: StringBuilder, depth: Int) {
         if (node == null || depth > 18) return
         node.text?.toString()?.trim()?.takeIf { it.isNotEmpty() }?.let {
-            sb.append(it).append('
-')
+            sb.appendLine(it)
         }
         node.contentDescription?.toString()?.trim()?.takeIf { it.isNotEmpty() }?.let {
-            sb.append(it).append('
-')
+            sb.appendLine(it)
         }
         for (i in 0 until node.childCount) {
             collectText(node.getChild(i), sb, depth + 1)
