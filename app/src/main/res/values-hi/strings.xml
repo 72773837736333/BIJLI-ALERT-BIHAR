@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">बिजली अलर्ट बिहार</string>
+    <string name="nav_home">होम</string>
+    <string name="nav_history">इतिहास</string>
+    <string name="nav_reports">रिपोर्ट</string>
+    <string name="nav_settings">सेटिंग्स</string>
+    <string name="btn_chup_karein">चुप करें (CHUP KAREIN)</string>
+    <string name="btn_unmute">आवाज़ चालू करें (UNMUTE)</string>
+    <string name="btn_refresh_now">अभी रिफ्रेश करें</string>
+    <string name="btn_open_portal">आधिकारिक पोर्टल खोलें</string>
+</resources>
