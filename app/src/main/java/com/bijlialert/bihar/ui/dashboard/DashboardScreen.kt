@@ -49,7 +49,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.sp
+import com.bijlialert.bihar.utils.BbsmAppBridge
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bijlialert.bihar.data.models.BalanceStatus
 import com.bijlialert.bihar.data.models.PortalSyncStatus
@@ -76,7 +78,10 @@ fun DashboardScreen(
     val isOnline by viewModel.isOnline.collectAsStateWithLifecycle()
     val bannerMsg by viewModel.statusBannerHindi.collectAsStateWithLifecycle()
 
+    val context = LocalContext.current
     val isHindi = settings.languageCode == "hi"
+    val isAutoReaderOn = BbsmAppBridge.isAccessibilityReaderEnabled(context)
+    val isBgNotifOn = BbsmAppBridge.isNotificationListenerEnabled(context)
     var showManualEntryDialog by remember { mutableStateOf(false) }
 
     val status = snapshot?.status ?: BalanceStatus.UNKNOWN
@@ -348,6 +353,57 @@ fun DashboardScreen(
                 Icon(Icons.Default.OpenInBrowser, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(if (isHindi) "आधिकारिक पोर्टल" else "Official Portal")
+            }
+        }
+
+
+        // Direct Bihar Bijli Smart Meter App Integration Card
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(18.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    text = if (isHindi) "Bihar Bijli Smart Meter ऐप से ऑटो-रीड" else "Auto-Read from BBSM App",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
+                Button(
+                    onClick = { BbsmAppBridge.openBbsmApp(context) },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Icon(Icons.Default.OpenInBrowser, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(if (isHindi) "Bihar Bijli Smart Meter ऐप खोलें" else "Open Bihar Bijli Smart Meter App")
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    OutlinedButton(
+                        onClick = { BbsmAppBridge.openAccessibilitySettings(context) },
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            text = if (isAutoReaderOn) "Auto-Read: ON" else "Enable Auto-Read",
+                            style = MaterialTheme.typography.labelSmall
+                        )
+                    }
+                    OutlinedButton(
+                        onClick = { BbsmAppBridge.openNotificationListenerSettings(context) },
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            text = if (isBgNotifOn) "BG Monitor: ON" else "Enable BG Monitor",
+                            style = MaterialTheme.typography.labelSmall
+                        )
+                    }
+                }
             }
         }
 

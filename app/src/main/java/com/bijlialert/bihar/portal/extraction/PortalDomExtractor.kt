@@ -127,7 +127,7 @@ object PortalDomExtractor {
             return ExtractionResult.LayoutChanged("Rendered portal page contained no readable text")
         }
 
-        val balance = extractBalance(visibleText)
+        val balance = BalanceTextParser.extractBalanceFromText(visibleText) ?: extractBalance(visibleText)
             ?: return if (visibleText.contains("balance", ignoreCase = true) ||
                 visibleText.contains("बैलेंस")
             ) {
